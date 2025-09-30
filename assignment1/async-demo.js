@@ -4,6 +4,8 @@ const path = require('path');
 
 // Write a sample file for demonstration
 
+fs.writeFileSync("sample-files/test.txt", "content", {encoding: "utf-8"});
+
 // 1. Callback style
 
 

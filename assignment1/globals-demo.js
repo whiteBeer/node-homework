@@ -1,5 +1,5 @@
 // Log __dirname and __filename
-
+console.log("__dirname:", __dirname);
 
 // Log process ID and platform
 
