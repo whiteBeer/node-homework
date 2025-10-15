@@ -1,4 +1,4 @@
-const shutdownHandler = () => {
+const appShutdownHandler = () => {
   let isShuttingDown = false;
   const shutdown = () => {
     if (isShuttingDown) return;
@@ -19,4 +19,4 @@ const shutdownHandler = () => {
   });
 };
 
-module.exports = shutdownHandler;
+module.exports = appShutdownHandler;

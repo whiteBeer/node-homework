@@ -1,16 +1,21 @@
 const express = require("express");
 const errorHandler = require("./middleware/error-handler");
 const notFound = require("./middleware/not-found");
-const shutdownHandler = require("./utils/app-shutdown-handler");
+
+const appShutdownHandler = require("./util/app-shutdown-handler");
+const { storedUsers, setLoggedOnUser } = require("./util/memoryStore");
+
+const userRouter = require("./routes/user");
+
 const app = express();
+
+app.use(express.json({ limit: "1kb" }));
 
 app.get("/", (req, res) => {
   res.send("Hello, World!");
 });
 
-app.post("/testpost", (req, res) => {
-  res.send();
-});
+app.use("/user", userRouter);
 
 app.use(errorHandler);
 app.use(notFound);
@@ -24,4 +29,4 @@ try {
   console.log(error);
 }
 
-shutdownHandler();
+appShutdownHandler();
